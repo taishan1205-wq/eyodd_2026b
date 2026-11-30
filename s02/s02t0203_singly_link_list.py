@@ -26,8 +26,7 @@ class SinglyLinkList:
         # se incrementa size en 1
         self.size += 1
 
-
- # insertando en posición intermedia 
+    # insertando en posición intermedia 
     def append_at_location(self,data, index):
         if index < 1 or index > self.size + 1:
             raise IndexError(f"Indice {index} fuera de rango")
@@ -59,28 +58,42 @@ class SinglyLinkList:
             prev.nex = new_node
             self.tail = new_node
             self.size +1
+            return
 
+        
         # Si llegamos a una posición 
         #intermedia
 
-        # TODO:
-
-
-
-        
+        new_node.next = current
+        prev.node = new_node
+        self.size += 1
+    # funcion de impresión
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
 
 # 1 Creo funcion principal
 def main():
     # creando una instancia de una lista enlazada
     my_list = SinglyLinkList()
+    
     # agregar elemntos a la lista 
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("sugar")
+    my_list.append("Eggs")
     # recorrer la lista 
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
+    
+    #imprimiendo lista 
+    my_list.print_list()
+
+    print("\n----Insertando dato intermedio---")
+
+    my_list.append_at_location("salt", 2)
+
+    my_list.print_list()
 
 
 # Evaluo el valor de __name__
