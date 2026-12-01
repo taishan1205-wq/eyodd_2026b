@@ -74,6 +74,47 @@ class SinglyLinkList:
         new_node.next = current
         prev.next = new_node
         self.size += 1
+
+    # Borrando el primer elemnto de la lista 
+    def delete_first_node(self):
+        # Esta la lista vacia 
+        if self.head is None:
+            print("lista vacia, ¡No se puede eliminar nodo!")
+            return None
+        deleted_data = self.head.data
+        self.head = self.head.next
+        # quedó la lista vacia ahora ?
+        if self.head is None:
+            self.tail = None
+        # actualizando el propiedad size
+        self.size -= 1
+        # retornamos el dato del nodo q borramos 
+        return deleted_data
+
+    #borrando ultimo elemento de la lista
+    def delete_last_node(self):
+        # Si la lista esta vacia no se puede borrar 
+        if self.head is None:
+            print(" Lista vacaia, no se puede eliminar ultimo nodo")
+            return None
+        # si la lista solo tiene un elemento 
+        if self.head.next is None:
+            deleted_data = self.head.data
+            self.head = None
+            self.tail = None
+            self.size -= 1
+            return deleted_data
+        # Cuando la lista tiene más de un nodo 
+        current = self.head
+        while current.next.next: # se detiene cuando llega al penultimo deto de la lista 
+            current = current.next
+        deleted_data = current.next.data
+        current.next = None
+        self.tail = current
+        self.size -= 1
+        return deleted_data
+    # TODO:
+
     # funcion de impresión
     def print_list(self):
         current = self.head
@@ -91,7 +132,8 @@ def main():
     my_list.append("Fresh baker's yeast")
     my_list.append("sugar")
     my_list.append("Eggs")
-    # recorrer la lista 
+    # Borrando el primer nodo
+    my_list.delete_first_node() 
     
     #imprimiendo lista 
     my_list.print_list()
