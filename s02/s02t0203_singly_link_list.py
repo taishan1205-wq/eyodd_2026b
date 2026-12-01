@@ -9,6 +9,13 @@ class SinglyLinkList:
         self.head = None
         self.tail= None
         self.size = 0
+
+    # Busqueda de datos en la lista
+    def search (self, data):
+        for value in self.head.iter():
+            if value.lower() == data.lower():
+                return value
+        return None
     # metodo de inserción de nodo en la lista 
     def append(self, data):
         # Creo el nodo cada q se insertA un dato
@@ -27,7 +34,7 @@ class SinglyLinkList:
         self.size += 1
 
     # insertando en posición intermedia 
-    def append_at_location(self,data, index):
+    def append_at_location (self,data, index):
         if index < 1 or index > self.size + 1:
             raise IndexError(f"Indice {index} fuera de rango")
 
@@ -65,7 +72,7 @@ class SinglyLinkList:
         #intermedia
 
         new_node.next = current
-        prev.node = new_node
+        prev.next = new_node
         self.size += 1
     # funcion de impresión
     def print_list(self):
@@ -94,6 +101,15 @@ def main():
     my_list.append_at_location("salt", 2)
 
     my_list.print_list()
+
+    # Probando la funcion de busqueda 
+    data_to_search = ["salt", "pepper", "sugar"]
+    for data in data_to_search:
+        found_value = my_list.search(data)
+        if found_value:
+            print(f"✨ Se encontró en la lista: {found_value}")
+        else:
+            print(f"😡 Elemento no encontrado: {data}")
 
 
 # Evaluo el valor de __name__
