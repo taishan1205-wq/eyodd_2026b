@@ -113,7 +113,34 @@ class SinglyLinkList:
         self.tail = current
         self.size -= 1
         return deleted_data
-    # TODO:
+    # eliminando nodo por su valor
+    def delete_by_value(self,value):
+        # CASO 1: si la lista esta vacia, no se puede eliminar nada 
+        if self.head is None:
+            print("Lista vacia, no se puede borrar nada")
+            return None
+        #CASO 2: si el nodo a eliminar es el primero 
+        if self.head.data == value:
+            return self.delete_first_node() #invoca una función
+        #CASO 3: el nodo a borrar esta enmedio de la lista
+        # #nos posicionamos en el prijmer nodo  
+        current = self.head
+        #iteramos
+        while current.next and current.next.data != value:
+            current = current.next
+        # si llegamos al final 
+        if current.next is None:
+            print(f"No se encontró el valor: {value} en la lista")
+            return None
+        # si se encontó el valor
+        deleted_value = current.next.data
+        current.next = current.next.next
+        # si el nodo a eliminarse es el ultimo actualiza tail
+        if current.next is None:
+            self.tail= current
+        self.size -= 1
+        return deleted_value
+        
 
     # funcion de impresión
     def print_list(self):
@@ -128,14 +155,18 @@ def main():
     my_list = SinglyLinkList()
     
     # agregar elemntos a la lista 
-    my_list.append("Strong bread flour")
-    my_list.append("Fresh baker's yeast")
-    my_list.append("sugar")
-    my_list.append("Eggs")
+    # my_list.append("Strong bread flour")
+    # my_list.append("Fresh baker's yeast")
+    # my_list.append("sugar")
+    # my_list.append("Eggs")
     # Borrando el primer nodo
-    my_list.delete_first_node() 
-    
-    #imprimiendo lista 
+    del_value = my_list.delete_by_value("Eggs") 
+    if del_value is not None:
+        print(f"👍 Se borró exitosamente el valor {del_value}")
+    #imprimiendo lista
+    else:
+        print(f"😓 No se encontro el valor a borrar")
+    print("____________")
     my_list.print_list()
 
     print("\n----Insertando dato intermedio---")
